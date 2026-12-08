@@ -7224,7 +7224,7 @@
     "OP11-058_p1": 90,
     "OP11-059_p1": 90
   },
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "multiplePrices": [
     {
       "cardCode": "-",
@@ -7344,6 +7344,13 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/12047.webp"
         },
         {
+          "name": "ドン!!カード(金枠/ロー)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥7,000",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/5091.webp"
+        },
+        {
           "name": "ドン!!カード(金枠/ピンクハート/ハンコック)",
           "rarity": "-",
           "model_number": "-",
@@ -7379,6 +7386,13 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/10196.webp"
         },
         {
+          "name": "ドン!!カード(金枠/ペローナ)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥6,000",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/5098.webp"
+        },
+        {
           "name": "ドン!!カード(金枠/エース)",
           "rarity": "-",
           "model_number": "-",
@@ -7400,25 +7414,11 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/5106.webp"
         },
         {
-          "name": "ドン!!カード(金枠/ペローナ)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥5,500",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/5098.webp"
-        },
-        {
           "name": "ドン!!カード(金枠/ビビ)",
           "rarity": "-",
           "model_number": "-",
           "amount": "¥5,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/5080.webp"
-        },
-        {
-          "name": "ドン!!カード(金枠/ロー)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥5,000",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/5091.webp"
         },
         {
           "name": "ドン!!カード(金枠/エネル)",
@@ -8639,13 +8639,6 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/1095.webp"
         },
         {
-          "name": "ドン!!カード(世界最強の剣士 鷹の目のミホーク)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥50",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/10659.webp"
-        },
-        {
           "name": "ドン!!カード(エース)",
           "rarity": "-",
           "model_number": "-",
@@ -8917,6 +8910,13 @@
           "model_number": "-",
           "amount": "¥10",
           "image": "https://files.cardrush.media/onepiece/ocha_products/4446.webp"
+        },
+        {
+          "name": "ドン!!カード(世界最強の剣士 鷹の目のミホーク)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥10",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/10659.webp"
         },
         {
           "name": "ドン!!カード(UTALIVE/ウタ)",
@@ -9940,7 +9940,7 @@
           "name": "ニコ・ロビン(パラレル/illust:Sunohara)",
           "rarity": "L/P",
           "model_number": "EB05-010",
-          "amount": "¥3,000",
+          "amount": "¥3,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/15770.webp"
         }
       ]
@@ -10009,7 +10009,7 @@
           "name": "ミス・バッキンガム・ステューシー(パラレル/SP/illust:Sunohara)",
           "rarity": "SP",
           "model_number": "EB05-006",
-          "amount": "¥9,000",
+          "amount": "¥8,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/15761.webp"
         },
         {
@@ -10037,7 +10037,7 @@
           "name": "軍子宮(神の騎士団背景)",
           "rarity": "SR/P",
           "model_number": "OP18-065",
-          "amount": "¥230,000",
+          "amount": "¥250,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16206.webp"
         },
         {
@@ -10072,14 +10072,14 @@
           "name": "シャムロック聖(パラレル/illust:Yoshitaka Amano)",
           "rarity": "SEC/P",
           "model_number": "OP18-119",
-          "amount": "¥3,200",
+          "amount": "¥3,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16209.webp"
         },
         {
           "name": "シャムロック聖",
           "rarity": "SEC",
           "model_number": "OP18-119",
-          "amount": "¥1,200",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16203.webp"
         }
       ]
@@ -10177,7 +10177,7 @@
           "name": "モンキー・Ｄ・ルフィ",
           "rarity": "SEC",
           "model_number": "OP18-118",
-          "amount": "¥1,100",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16202.webp"
         }
       ]
@@ -10244,7 +10244,7 @@
           "name": "呼ぶぞ(パラレル/黒背景/漫画絵)",
           "rarity": "R/P",
           "model_number": "OP18-096",
-          "amount": "¥10,000",
+          "amount": "¥11,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16211.webp"
         },
         {
@@ -10290,7 +10290,7 @@
           "name": "エドワード・ニューゲート(パラレル/SP/和柄/illust:akagi)",
           "rarity": "SP",
           "model_number": "OP17-040[OP18]",
-          "amount": "¥7,000",
+          "amount": "¥7,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16214.webp"
         },
         {
@@ -10313,7 +10313,7 @@
           "name": "シャーロット・リンリン(パラレル/SP/和柄/illust:Kudo sakiko)",
           "rarity": "SP",
           "model_number": "ST34-004[OP18]",
-          "amount": "¥3,000",
+          "amount": "¥3,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16215.webp"
         },
         {
@@ -10531,7 +10531,7 @@
           "name": "フランキー(パラレル/illust:Norikatsu Miyoshi)",
           "rarity": "SR/P",
           "model_number": "OP18-034",
-          "amount": "¥1,300",
+          "amount": "¥1,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16228.webp"
         },
         {
@@ -10575,7 +10575,7 @@
           "name": "ロブ・ルッチ(パラレル/illust:BISAI)",
           "rarity": "SR/P",
           "model_number": "OP18-113",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16235.webp"
         },
         {
@@ -10617,7 +10617,7 @@
           "name": "カリファ(パラレル/illust:kou takase)",
           "rarity": "SR/P",
           "model_number": "OP18-100",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16234.webp"
         },
         {
@@ -10661,7 +10661,7 @@
           "name": "アイスバーグ(パラレル/illust:Naruse Uroko)",
           "rarity": "SR/P",
           "model_number": "OP18-061",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16231.webp"
         },
         {
@@ -10703,7 +10703,7 @@
           "name": "カク(パラレル/illust:Koushi Rokushiro)",
           "rarity": "R/P",
           "model_number": "OP18-099",
-          "amount": "¥600",
+          "amount": "¥800",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16241.webp"
         },
         {
@@ -29080,7 +29080,7 @@
     },
     {
       "pattern": "Parallel",
-      "count": 47
+      "count": 48
     },
     {
       "pattern": "Sealed",
@@ -29212,6 +29212,13 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/12047.webp"
         },
         {
+          "name": "ドン!!カード(金枠/ロー)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥7,000",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/5091.webp"
+        },
+        {
           "name": "ドン!!カード(金枠/ピンクハート/ハンコック)",
           "rarity": "-",
           "model_number": "-",
@@ -29247,6 +29254,13 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/10196.webp"
         },
         {
+          "name": "ドン!!カード(金枠/ペローナ)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥6,000",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/5098.webp"
+        },
+        {
           "name": "ドン!!カード(金枠/エース)",
           "rarity": "-",
           "model_number": "-",
@@ -29268,25 +29282,11 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/5106.webp"
         },
         {
-          "name": "ドン!!カード(金枠/ペローナ)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥5,500",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/5098.webp"
-        },
-        {
           "name": "ドン!!カード(金枠/ビビ)",
           "rarity": "-",
           "model_number": "-",
           "amount": "¥5,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/5080.webp"
-        },
-        {
-          "name": "ドン!!カード(金枠/ロー)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥5,000",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/5091.webp"
         },
         {
           "name": "ドン!!カード(金枠/エネル)",
@@ -30507,13 +30507,6 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/1095.webp"
         },
         {
-          "name": "ドン!!カード(世界最強の剣士 鷹の目のミホーク)",
-          "rarity": "-",
-          "model_number": "-",
-          "amount": "¥50",
-          "image": "https://files.cardrush.media/onepiece/ocha_products/10659.webp"
-        },
-        {
           "name": "ドン!!カード(エース)",
           "rarity": "-",
           "model_number": "-",
@@ -30787,6 +30780,13 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/4446.webp"
         },
         {
+          "name": "ドン!!カード(世界最強の剣士 鷹の目のミホーク)",
+          "rarity": "-",
+          "model_number": "-",
+          "amount": "¥10",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/10659.webp"
+        },
+        {
           "name": "ドン!!カード(UTALIVE/ウタ)",
           "rarity": "-",
           "model_number": "-",
@@ -30922,7 +30922,7 @@
           "name": "フランキー(パラレル/illust:Bashikou)",
           "rarity": "L/P",
           "model_number": "OP18-021",
-          "amount": "¥2,300",
+          "amount": "¥2,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16219.webp"
         }
       ]
@@ -30934,7 +30934,7 @@
           "name": "モンキー・Ｄ・ルフィ(パラレル/illust:Bashikou)",
           "rarity": "L/P",
           "model_number": "OP18-022",
-          "amount": "¥3,000",
+          "amount": "¥3,300",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16220.webp"
         }
       ]
@@ -30954,7 +30954,7 @@
           "name": "ゾロ＆そげキング",
           "rarity": "R",
           "model_number": "OP18-027",
-          "amount": "¥10",
+          "amount": "¥30",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16111.webp"
         }
       ]
@@ -31008,7 +31008,7 @@
           "name": "フランキー(パラレル/illust:Norikatsu Miyoshi)",
           "rarity": "SR/P",
           "model_number": "OP18-034",
-          "amount": "¥1,300",
+          "amount": "¥1,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16228.webp"
         },
         {
@@ -31179,7 +31179,7 @@
           "name": "アイスバーグ(パラレル/illust:Naruse Uroko)",
           "rarity": "SR/P",
           "model_number": "OP18-061",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16231.webp"
         },
         {
@@ -31217,7 +31217,7 @@
           "name": "軍子宮(神の騎士団背景)",
           "rarity": "SR/P",
           "model_number": "OP18-065",
-          "amount": "¥230,000",
+          "amount": "¥250,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16206.webp"
         },
         {
@@ -31392,7 +31392,7 @@
           "name": "呼ぶぞ(パラレル/黒背景/漫画絵)",
           "rarity": "R/P",
           "model_number": "OP18-096",
-          "amount": "¥10,000",
+          "amount": "¥11,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16211.webp"
         },
         {
@@ -31415,8 +31415,15 @@
           "name": "カク(パラレル/illust:Koushi Rokushiro)",
           "rarity": "R/P",
           "model_number": "OP18-099",
-          "amount": "¥500",
+          "amount": "¥800",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16241.webp"
+        },
+        {
+          "name": "カク",
+          "rarity": "R",
+          "model_number": "OP18-099",
+          "amount": "¥10",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16183.webp"
         }
       ]
     },
@@ -31427,7 +31434,7 @@
           "name": "カリファ(パラレル/illust:kou takase)",
           "rarity": "SR/P",
           "model_number": "OP18-100",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16234.webp"
         },
         {
@@ -31441,11 +31448,27 @@
     },
     {
       "modelNumber": "OP18-103",
-      "latestEntries": []
+      "latestEntries": [
+        {
+          "name": "ジャブラ",
+          "rarity": "R",
+          "model_number": "OP18-103",
+          "amount": "¥10",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16187.webp"
+        }
+      ]
     },
     {
       "modelNumber": "OP18-105",
-      "latestEntries": []
+      "latestEntries": [
+        {
+          "name": "スパンダム",
+          "rarity": "R",
+          "model_number": "OP18-105",
+          "amount": "¥10",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16189.webp"
+        }
+      ]
     },
     {
       "modelNumber": "OP18-108",
@@ -31466,7 +31489,7 @@
           "name": "ロブ・ルッチ(パラレル/illust:BISAI)",
           "rarity": "SR/P",
           "model_number": "OP18-113",
-          "amount": "¥700",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16235.webp"
         },
         {
@@ -31500,7 +31523,7 @@
           "name": "モンキー・Ｄ・ルフィ",
           "rarity": "SEC",
           "model_number": "OP18-118",
-          "amount": "¥1,100",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16202.webp"
         }
       ]
@@ -31519,14 +31542,14 @@
           "name": "シャムロック聖(パラレル/illust:Yoshitaka Amano)",
           "rarity": "SEC/P",
           "model_number": "OP18-119",
-          "amount": "¥3,200",
+          "amount": "¥3,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16209.webp"
         },
         {
           "name": "シャムロック聖",
           "rarity": "SEC",
           "model_number": "OP18-119",
-          "amount": "¥1,200",
+          "amount": "¥1,000",
           "image": "https://files.cardrush.media/onepiece/ocha_products/16203.webp"
         }
       ]
@@ -32093,7 +32116,6 @@
     "OP04-066",
     "OP04-067",
     "OP04-068",
-    "OP04-069",
     "OP04-070",
     "OP04-071",
     "OP04-073",
@@ -33103,7 +33125,7 @@
   "cardsWithoutPricesBreakdown": [
     {
       "series": "OP04",
-      "count": 78
+      "count": 77
     },
     {
       "series": "OP08",
@@ -33333,7 +33355,7 @@
     },
     {
       "rarity": "UC",
-      "count": 310
+      "count": 309
     },
     {
       "rarity": "R",
