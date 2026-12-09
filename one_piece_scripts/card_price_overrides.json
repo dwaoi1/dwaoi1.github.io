@@ -7224,7 +7224,7 @@
     "OP11-058_p1": 90,
     "OP11-059_p1": 90
   },
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "multiplePrices": [
     {
       "cardCode": "-",
@@ -10877,6 +10877,29 @@
           "model_number": "OP17-016",
           "amount": "¥10",
           "image": "https://files.cardrush.media/onepiece/ocha_products/14419.webp"
+        }
+      ]
+    },
+    {
+      "cardCode": "EB05-050",
+      "priceCount": 2,
+      "imageCodes": [
+        "EB05-050"
+      ],
+      "entries": [
+        {
+          "name": "アトラス(フルアート/foil/illust:Bashikou)",
+          "rarity": "R",
+          "model_number": "EB05-050",
+          "amount": "¥500",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16510.webp"
+        },
+        {
+          "name": "アトラス(ノーマル仕様/illust:Bashikou)",
+          "rarity": "R",
+          "model_number": "EB05-050",
+          "amount": "¥50",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16511.webp"
         }
       ]
     },
@@ -29071,12 +29094,35 @@
           "image": "https://files.cardrush.media/onepiece/ocha_products/12117.webp"
         }
       ]
+    },
+    {
+      "cardCode": "OP16-045",
+      "priceCount": 2,
+      "imageCodes": [
+        "OP16-045"
+      ],
+      "entries": [
+        {
+          "name": "クロコダイル(illust:Akanegumo)",
+          "rarity": "UC",
+          "model_number": "OP16-045",
+          "amount": "¥200",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/16512.webp"
+        },
+        {
+          "name": "クロコダイル",
+          "rarity": "UC",
+          "model_number": "OP16-045",
+          "amount": "¥50",
+          "image": "https://files.cardrush.media/onepiece/ocha_products/13301.webp"
+        }
+      ]
     }
   ],
   "multiPricePatterns": [
     {
       "pattern": "Illust variant",
-      "count": 49
+      "count": 52
     },
     {
       "pattern": "Parallel",
