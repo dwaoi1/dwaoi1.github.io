@@ -16,13 +16,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        timeout-minutes: 5
+        timeout-minutes: 10
         with:
           fetch-depth: 1
           filter: blob:none
           sparse-checkout: |
             /one_piece_scripts/**
             /one_piece_app/public/cardrush_price_history.json
+            /one_piece_app/public/price_review.json
+            /one_piece_app/public/images/cards/*.png
           sparse-checkout-cone-mode: false
 
       - name: Set up Python
@@ -113,13 +115,15 @@ jobs:
             exit 1
           fi
 
+          python one_piece_scripts/remap_prices.py --fetch
           python one_piece_scripts/build_price_data.py
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$SCRAPE_OUTPUT_PATH" \
             one_piece_app/public/cardrush_price_history.json \
-            one_piece_scripts/card_price_overrides.json
+            one_piece_app/public/price_review.json \
+            one_piece_scripts/artwork_scores.json
 
           if git diff --cached --quiet; then
             echo "No changes to commit"

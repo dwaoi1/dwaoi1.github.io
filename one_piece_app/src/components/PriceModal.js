@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import './PriceModal.css';
-import { getProxiedImageUrl } from '../utils/imageUtils';
+import { getImageCode, getProxiedImageUrl, getProxiedImageSrcset, tryNextCardImage } from '../utils/imageUtils';
 
 const TIME_RANGES = [
   { label: '30d', days: 30 },
@@ -56,12 +56,9 @@ function niceTicks(minVal, maxVal, count) {
   return ticks.filter(t => t >= 0);
 }
 
-// Extract image code from a card picture URL, e.g. 'OP01-051_p1' from '.../OP01-051_p1.png?...'
-// Handles both standard codes (OP03-001, OP01-051_p2) and promo codes (P-028, P-028_p1).
-function getImageCode(url) {
-  if (!url) return '';
-  const m = url.match(/\/([A-Z]{2,}\d{2,}-\d{3}(?:_p\d*)?|[A-Z]-\d{3}(?:_p\d*)?)\.[^/]+(\?|$)/);
-  return m ? m[1] : '';
+function editionSeries(history, key, visible) {
+  if (!visible) return [];
+  return history.filter(p => p[key]).map(p => ({ date: p.date, ...p[key] }));
 }
 
 // Build a human-readable tooltip label for a price data point.
@@ -88,17 +85,8 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
     return () => document.removeEventListener('keydown', handler);
   }, []);
 
-  const cardCode = item.cardCode;
-
-  // Detect if this card is a parallel (URL has _p suffix).
-  // For parallel cards we show p.parallel as the primary data source.
   const imageCode = getImageCode(item.Picture);
-  const isParallelCard = /_p\d*$/.test(imageCode);
-
-  // Look up price history by image code first (used when per-image overrides were built).
-  // Fall back to the shared card code for both parallel and base cards.
-  const hasImageCodeEntry = Boolean(priceHistory[imageCode]);
-  const histData = priceHistory[imageCode] || priceHistory[cardCode];
+  const histData = priceHistory[imageCode];
 
   // Reset variant toggles whenever a different card is opened
   useEffect(() => {
@@ -106,10 +94,10 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
     setShowGoldText(true);
     setShowAsia(true);
     setShowSealedAsia(true);
-  }, [cardCode]);
+  }, [imageCode]);
 
   const filteredHistory = useMemo(() => {
-    if (!histData || !histData.history.length) return [];
+    if (!histData?.history?.length) return [];
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - timeRange);
     const cutoffStr = cutoff.toISOString().slice(0, 10);
@@ -119,93 +107,30 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
   // Determine which variant types are available in the filtered window
   const hasSealed = useMemo(() => filteredHistory.some(p => p.sealed), [filteredHistory]);
   const hasGoldText = useMemo(() => filteredHistory.some(p => p.goldText), [filteredHistory]);
-  const hasParallel = useMemo(() => filteredHistory.some(p => p.parallel), [filteredHistory]);
-  const hasAsia = useMemo(() => filteredHistory.some(p => p.asia || p.parallelAsia), [filteredHistory]);
+  const hasAsia = useMemo(() => filteredHistory.some(p => p.asia), [filteredHistory]);
   const hasSealedAsia = useMemo(() => filteredHistory.some(p => p.sealedAsia), [filteredHistory]);
 
-  // Base price history.
-  // For parallel card images (_p suffix) that have parallel subgroup data:
-  //   show only p.parallel, since the user wants the parallel-specific price.
-  const effectiveHistory = useMemo(() => {
-    if (isParallelCard && hasParallel) {
-      return filteredHistory
-        .filter(p => p.parallel)
-        .map(p => ({
-          date: p.date,
-          minPrice: p.parallel.minPrice,
-          maxPrice: p.parallel.maxPrice,
-          count: p.parallel.count,
-        }));
-    }
-    // Parallel card falling back to base code with no parallel subgroup: show nothing.
-    if (isParallelCard && !hasImageCodeEntry) {
-      return [];
-    }
-    // Base cards: only the root base prices (count > 0 means at least one base entry).
-    return filteredHistory
-      .filter(p => p.minPrice != null && p.count > 0)
-      .map(p => ({
-        date: p.date,
-        minPrice: p.minPrice,
-        maxPrice: p.maxPrice,
-        count: p.count,
-      }));
-  }, [filteredHistory, isParallelCard, hasParallel, hasImageCodeEntry]);
-
-  // Sealed price series – shown as a separate orange line on the chart.
-  const sealedSeries = useMemo(() => {
-    if ((isParallelCard && !hasImageCodeEntry) || !showSealed) return [];
-    return filteredHistory
-      .filter(p => p.sealed)
-      .map(p => ({
-        date: p.date,
-        minPrice: p.sealed.minPrice,
-        maxPrice: p.sealed.maxPrice,
-        count: p.sealed.count,
-      }));
-  }, [filteredHistory, isParallelCard, hasImageCodeEntry, showSealed]);
-
-  // Gold text price series – shown as a separate gold/yellow line on the chart.
-  const goldTextSeries = useMemo(() => {
-    if ((isParallelCard && !hasImageCodeEntry) || !showGoldText) return [];
-    return filteredHistory
-      .filter(p => p.goldText)
-      .map(p => ({
-        date: p.date,
-        minPrice: p.goldText.minPrice,
-        maxPrice: p.goldText.maxPrice,
-        count: p.goldText.count,
-      }));
-  }, [filteredHistory, isParallelCard, hasImageCodeEntry, showGoldText]);
-
-  // Asia (Opened) series – shown as a separate purple line.
-  const asiaSeries = useMemo(() => {
-    if ((isParallelCard && !hasImageCodeEntry) || !showAsia) return [];
-    return filteredHistory
-      .filter(p => p.asia || p.parallelAsia)
-      .map(p => {
-        const d = p.parallelAsia || p.asia;
-        return {
-          date: p.date,
-          minPrice: d.minPrice,
-          maxPrice: d.maxPrice,
-          count: d.count,
-        };
-      });
-  }, [filteredHistory, isParallelCard, hasImageCodeEntry, showAsia]);
-
-  // Asia (Sealed) series – shown as a separate green line.
-  const sealedAsiaSeries = useMemo(() => {
-    if ((isParallelCard && !hasImageCodeEntry) || !showSealedAsia) return [];
-    return filteredHistory
-      .filter(p => p.sealedAsia)
-      .map(p => ({
-        date: p.date,
-        minPrice: p.sealedAsia.minPrice,
-        maxPrice: p.sealedAsia.maxPrice,
-        count: p.sealedAsia.count,
-      }));
-  }, [filteredHistory, isParallelCard, hasImageCodeEntry, showSealedAsia]);
+  // Each print has its own main series. Packaging and regional groups belong to that print only.
+  const effectiveHistory = useMemo(
+    () => filteredHistory.filter(p => p.minPrice != null && p.count > 0),
+    [filteredHistory]
+  );
+  const sealedSeries = useMemo(
+    () => editionSeries(filteredHistory, 'sealed', showSealed),
+    [filteredHistory, showSealed]
+  );
+  const goldTextSeries = useMemo(
+    () => editionSeries(filteredHistory, 'goldText', showGoldText),
+    [filteredHistory, showGoldText]
+  );
+  const asiaSeries = useMemo(
+    () => editionSeries(filteredHistory, 'asia', showAsia),
+    [filteredHistory, showAsia]
+  );
+  const sealedAsiaSeries = useMemo(
+    () => editionSeries(filteredHistory, 'sealedAsia', showSealedAsia),
+    [filteredHistory, showSealedAsia]
+  );
 
   const chart = useMemo(() => {
     const n = filteredHistory.length;
@@ -334,7 +259,7 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Price history for ${cardCode}`}
+      aria-label={`Price history for ${imageCode}`}
     >
       <div className="price-modal" onClick={e => e.stopPropagation()}>
         <button className="price-modal-close" onClick={onClose} aria-label="Close">
@@ -342,7 +267,7 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
         </button>
 
         <div className="price-modal-title-row">
-          <span className="price-modal-code">{cardCode}</span>
+          <span className="price-modal-code">{imageCode}</span>
           <span className="price-modal-character">{item.Character}</span>
         </div>
 
@@ -351,32 +276,16 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
           <div className="price-modal-card-panel">
             <img
               src={getProxiedImageUrl(item.Picture)}
+              srcSet={getProxiedImageSrcset(item.Picture)}
+              sizes="(max-width: 600px) 150px, (max-width: 1024px) 300px, 600px"
+              loading="lazy"
+              decoding="async"
               alt={item.Character}
               className="price-modal-card-image-large"
               referrerPolicy="no-referrer"
               data-blur
               onLoad={(e) => { e.target.setAttribute('data-loaded', ''); }}
-              onError={(e) => {
-                const currentSrc = e.target.src;
-                if (currentSrc.includes('placehold')) return;
-
-                const historyEntry = priceHistory[item.imageCode] || priceHistory[item.cardCode];
-                const crFallback = historyEntry?.cardrushImage;
-                const cleanUrl = item.Picture.split('?')[0];
-                const encodedUrl = encodeURIComponent(cleanUrl);
-
-                if (currentSrc.includes('wsrv.nl')) {
-                  e.target.src = `${process.env.PUBLIC_URL}/images/cards/${item.cardId}`;
-                } else if (currentSrc.includes('/images/cards/')) {
-                  if (crFallback) {
-                    e.target.src = crFallback;
-                  } else {
-                    e.target.src = `https://images.weserv.nl/?url=${encodedUrl}&output=webp&default=https://placehold.co/150?text=No+Image`;
-                  }
-                } else {
-                  e.target.src = 'https://placehold.co/150?text=No+Image';
-                }
-              }}
+              onError={e => tryNextCardImage(e.currentTarget, item, histData?.cardrushImage)}
             />
           </div>
 
@@ -446,10 +355,8 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
             {!histData || !chart ? (
               <div className="price-modal-no-data">
                 {!histData
-                  ? 'No price data available for this card.'
-                  : isParallelCard
-                    ? `No parallel price data available in the last ${timeRange} days.`
-                    : `No price data available in the last ${timeRange} days.`}
+                  ? 'No price data available for this print.'
+                  : `No price data available in the last ${timeRange} days.`}
               </div>
             ) : (
               <div className="price-chart-container">
@@ -724,7 +631,7 @@ const PriceModal = ({ item, priceHistory, onClose, timeRange, onTimeRangeChange 
 
                 {chart.hasRange && (
                   <p className="price-chart-note">
-                    Shaded area shows base price range. Line shows lowest price.
+                    Shaded area shows the price range for this print. Line shows lowest price.
                   </p>
                 )}
               </div>

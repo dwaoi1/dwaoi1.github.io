@@ -5,16 +5,16 @@ This document defines the foundational mandates and technical standards for the 
 ## Data Safety & Integrity
 
 ### Atomic Writes
-- **Mandate:** All scripts that modify critical JSON data files (e.g., `card_price_overrides.json`, `one_piece_app/public/cardrush_price_history.json`, `one_piece_cards.json`) **MUST** use atomic write patterns.
+- **Mandate:** All scripts that modify critical JSON data files (e.g., `artwork_scores.json`, `one_piece_app/public/cardrush_price_history.json`, `one_piece_cards.json`) **MUST** use atomic write patterns.
 - **Pattern:** Write the new data to a temporary file (e.g., `.tmp`) and then use `os.replace` (Python) or equivalent to overwrite the destination. This prevents file truncation or corruption if the script is interrupted.
-- **Reference:** See `atomic_write_json` in `one_piece_scripts/build_price_data.py`.
+- **Reference:** See `write_outputs` in `one_piece_scripts/cardrush_names.py`.
 
 ### Load-Failure Protection
 - **Mandate:** If a script fails to load a JSON file that it intends to update in-place, it **MUST** abort the write-back process immediately.
 - **Rationale:** Failing to load an existing file (due to syntax errors, merge conflicts, or disk issues) and then proceeding to write will cause the loss of all pre-existing manual mappings or history.
 
 ### Firestore Security Rules
-- **Mandate:** All Firestore access **MUST** be restricted to the specific documents used by the application (`wishlists/global`, `price_matches/validations`).
+- **Mandate:** All Firestore access **MUST** be restricted to the specific documents used by the application (`wishlists/global`). Price matching stores drafts locally and exports decisions as JSON.
 - **Mandate:** Security rules must include schema validation (e.g., checking field types and list/map sizes) to prevent database pollution.
 - **Mandate:** Any new features requiring Firestore storage **MUST** have corresponding specific rules added for the documents they touch. Note that `firestore.rules` is gitignored: the live rules deployed to the Firebase project are the source of truth and are not versioned in this repository.
 
@@ -29,6 +29,8 @@ This document defines the foundational mandates and technical standards for the 
 - **Mandate:** All new components (e.g., modals) displaying images **MUST** re-use `imageUtils.js` and the shared fallback chain. Direct image loading from official domains is strictly prohibited.
 - **Mandate:** To optimize performance, reuse URLs already used by the main grid in other components like modals, instead of generating new proxied URLs with different parameters, so browser and Service Worker caches stay warm.
 
+For price review, the two sources must remain independent. Show the exact local official PNG for the detail view and derive both crops from that PNG. Use the shared proxy helpers for official thumbnails. Never substitute a listing photo for official evidence. Cardrush listings use the recorded product URL directly. The old local numeric WebPs can differ from the measured photographs.
+
 ### Caching (Service Worker)
 - **Mandate:** Caching rules live in `one_piece_app/src/service-worker.js` (Workbox): stale-while-revalidate for `wsrv.nl` / `images.weserv.nl`, cache-first for `/images/cards/`, `files.cardrush.media` and `placehold.co`, network-first for `.json` payloads and navigations.
 - **Mandate:** New cache routes **MUST** be added there with a `cacheWillUpdate` guard that only caches `200` responses, and must be named distinctly so they can be invalidated independently.
@@ -39,17 +41,18 @@ This document defines the foundational mandates and technical standards for the 
 - **Mandate:** Always guard array lookups and async state with null checks (optional chaining, guarded `useMemo`, `try-catch`).
 
 ## CI/CD & Build
-- **`scrape-cardrush.yml`** (cron `22 2,13 * * *` UTC, plus manual dispatch): sparse checkout, skips the scrape when today's snapshot exists and parses as valid JSON, commits the snapshot, `one_piece_app/public/cardrush_price_history.json`, and `one_piece_scripts/card_price_overrides.json`, then triggers `deploy.yml`.
-- **`scrape-cardlist.yml`** (manual only): refreshes `one_piece_scripts/one_piece_cards.json` and `one_piece_app/public/images/cards/`, then triggers `deploy.yml`.
-- **`deploy.yml`** (push/PR to `main`, manual): copies `one_piece_scripts/one_piece_cards.json` to `public/cards.json` and `card_price_overrides.json` to `public/unmatched_prices.json`, copies the static assets in `gh-pages/`, removes any raw `public/cardrush_buying_prices/` directory, and builds with `PUBLIC_URL="."` for pull requests or `PUBLIC_URL="https://dwaoi1.github.io/"` otherwise.
-- Raw snapshots under `one_piece_scripts/cardrush_buying_prices/` are excluded from both the Pages artifact and the deploy trigger paths; only the compiled history ships.
+- `scrape-cardrush.yml` runs at 02:22 and 13:22 UTC and on manual dispatch. It checks out scripts, official PNGs and generated prices, skips an existing valid daily scrape and commits new snapshots with the measured scores, review manifest and price history.
+- `scrape-cardlist.yml` refreshes the official catalog, cached HTML and PNGs. It checks for dropped prints before recomputing affected families and rebuilding prices.
+- `deploy.yml` copies the official catalog to `public/cards.json`, runs the offline price build to apply reviewed links, copies static assets from `gh-pages/` and builds the app. It excludes raw snapshots and legacy numeric WebPs from Pages. Pull requests use `PUBLIC_URL="."` and the site uses `PUBLIC_URL="https://dwaoi1.github.io/"`.
 
 ## Maintenance Guidelines
 
-### Card Price Overrides
-- `one_piece_scripts/card_price_overrides.json` is a hybrid file containing both manual mappings (critical) and auto-generated diagnostics (rebuildable).
-- Always verify the integrity of the `mappings` section before committing changes.
-- Avoid manual edits to the `multiplePrices` or `pricesWithoutCards` sections, as these are overwritten by `build_price_data.py`.
+### Price Matching
+
+- See [the matching guide](README.md) for commands and review controls. `manual_links.json` is the sole human input. Automated builds must never overwrite it.
+- `artwork_scores.json` records measurements independently of decisions. If the measurement algorithm changes, increment `VERSION` in `cardrush_names.py` and recompute. A change to the decision thresholds alone requires only an offline price build.
+- Use the full official PNG stem for both history and image fallback. Unresolved variants must remain unpriced.
+- The reviewer rotates the upper half of the rightmost 8% of the official PNG clockwise by 90 degrees. The separate star crop spans 76–95.3% of the width and 92.4–96.7% of the height. Neither crop is an automatic classification rule.
 
 ### Date Handling & Scraper Structure
 - **Storage:** Cardrush buying price JSON files are stored in `one_piece_scripts/cardrush_buying_prices/YYYY-MM/YYYY-MM-DD.json`.
