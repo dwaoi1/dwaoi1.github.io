@@ -37,10 +37,64 @@ jobs:
 
       - name: Decide whether today's scrape is needed
         env:
-          TZ: Asia/Tokyo
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          month_year_dir=$(date +"%Y-%m")
-          dated_json=$(date +"%Y-%m-%d.json")
+          SCRAPE_DATE=$(python - <<'PY'
+          import os
+          from datetime import datetime, timedelta, timezone
+
+          JST = timezone(timedelta(hours=9))
+          cron = os.environ.get("SCHEDULE_CRON", "").strip()
+          now = datetime.now(timezone.utc)
+
+          def expand(field, lo, hi):
+              values = set()
+              for part in field.split(","):
+                  part = part.strip()
+                  step = 1
+                  if "/" in part:
+                      part, step_text = part.split("/", 1)
+                      step = int(step_text)
+                  if part == "*":
+                      start, end = lo, hi
+                  elif "-" in part:
+                      start_text, end_text = part.split("-", 1)
+                      start, end = int(start_text), int(end_text)
+                  else:
+                      start = end = int(part)
+                  values.update(range(start, end + 1, step))
+              return values
+
+          scheduled = None
+          fields = cron.split() if cron else []
+          try:
+              if len(fields) == 5 and fields[2] == "*" and fields[3] == "*" and fields[4] == "*":
+                  minutes = expand(fields[0], 0, 59)
+                  hours = expand(fields[1], 0, 23)
+                  candidate = (now + timedelta(minutes=1)).replace(second=0, microsecond=0)
+                  for _ in range(60 * 48):
+                      if candidate.minute in minutes and candidate.hour in hours:
+                          scheduled = candidate
+                          break
+                      candidate -= timedelta(minutes=1)
+          except ValueError:
+              scheduled = None
+
+          if scheduled is None:
+              print(datetime.now(JST).strftime("%Y-%m-%d"))
+          else:
+              print(scheduled.astimezone(JST).strftime("%Y-%m-%d"))
+          PY
+          )
+
+          if [ -z "$SCRAPE_DATE" ]; then
+            echo "Failed to compute the scrape date"
+            exit 1
+          fi
+          echo "Scrape date: $SCRAPE_DATE"
+
+          month_year_dir=${SCRAPE_DATE:0:7}
+          dated_json="${SCRAPE_DATE}.json"
           output_dir="one_piece_scripts/cardrush_buying_prices/${month_year_dir}"
           output_path="${output_dir}/${dated_json}"
 
