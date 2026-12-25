@@ -20,3 +20,4 @@ one_piece_scripts/op16_mappings_tmp.json
 
 # Downloaded Cardrush photographs, reproducible with remap_prices.py --fetch
 one_piece_scripts/.image_cache/
+one_piece_scripts/.fonts/
