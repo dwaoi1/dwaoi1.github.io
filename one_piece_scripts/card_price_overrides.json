@@ -7224,7 +7224,7 @@
     "OP11-058_p1": 90,
     "OP11-059_p1": 90
   },
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "multiplePrices": [
     {
       "cardCode": "-",
@@ -11487,7 +11487,7 @@
           "name": "ミス・ダブルフィンガー ザラ(JUDGE)",
           "rarity": "C",
           "model_number": "OP14-086",
-          "amount": "¥1,500",
+          "amount": "¥2,500",
           "image": "https://files.cardrush.media/onepiece/ocha_products/15464.webp"
         },
         {
