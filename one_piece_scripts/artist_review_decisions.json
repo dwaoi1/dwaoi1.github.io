@@ -1,0 +1,437 @@
+{
+  "credit": {
+    "EB01-056_p2": {
+      "action": "correct",
+      "original": "fIIMBII",
+      "text": "otton"
+    },
+    "EB02-003_p1": {
+      "action": "correct",
+      "original": "Hazuki Omoya",
+      "text": "ririka fukaya"
+    },
+    "EB02-017_p1": {
+      "action": "correct",
+      "original": "Takashi Tokushige",
+      "text": "akiko sugizono"
+    },
+    "EB03-045_p1": {
+      "action": "keep",
+      "original": "DAI-XT.",
+      "text": null
+    },
+    "EB04-054_p1": {
+      "action": "correct",
+      "original": "IIBBIBBIiTIIIIBIIIIB",
+      "text": "katsuo tadano"
+    },
+    "OP01-070_p2": {
+      "action": "correct",
+      "original": "Studio Vigor Co L",
+      "text": "studio vigor co.ltd"
+    },
+    "OP01-073_p2": {
+      "action": "correct",
+      "original": "tetsuya",
+      "text": "tatsuya"
+    },
+    "OP01-078_p3": {
+      "action": "correct",
+      "original": "SHINRA AGENCY Co.Ltd",
+      "text": "shinra agency co.ltd."
+    },
+    "OP03-092_p2": {
+      "action": "correct",
+      "original": "INOKO",
+      "text": "s-kinoko"
+    },
+    "OP03-114_p2": {
+      "action": "correct",
+      "original": "",
+      "text": "otton"
+    },
+    "OP04-100_p5": {
+      "action": "correct",
+      "original": "IBMIMB",
+      "text": "tasaka"
+    },
+    "OP04-104_p1": {
+      "action": "correct",
+      "original": "DaisukeIzuka",
+      "text": "daisukelzuka"
+    },
+    "OP05-011_p1": {
+      "action": "correct",
+      "original": "SHINRA AGENCY Co.Ltd",
+      "text": "shinra ageny co.ltd."
+    },
+    "OP05-015_p4": {
+      "action": "correct",
+      "original": "SHINRA AGENCY Co.Ltd",
+      "text": "shinra agency co.ltd."
+    },
+    "OP05-074_p3": {
+      "action": "correct",
+      "original": "fBBgBgiVIgoIr Co LIdl",
+      "text": "studio vigor co.ltd"
+    },
+    "OP05-091_p2": {
+      "action": "correct",
+      "original": "h kcu",
+      "text": "bashikou"
+    },
+    "OP05-093_p4": {
+      "action": "correct",
+      "original": "aaeaaaauaasauuaauuauueaaa",
+      "text": "bikku"
+    },
+    "OP05-100_p2": {
+      "action": "correct",
+      "original": "S KINOKO",
+      "text": "s-kinoko"
+    },
+    "OP06-065_p3": {
+      "action": "correct",
+      "original": "SHINRA AGENSY Co.Ltd",
+      "text": "shinra agency co.ltd."
+    },
+    "OP07-015_p1": {
+      "action": "correct",
+      "original": "GBZ&Z&",
+      "text": "akira egawa"
+    },
+    "OP07-064_p1": {
+      "action": "correct",
+      "original": "Daisuke Izuka",
+      "text": "daisukelzuka"
+    },
+    "OP08-020_p1": {
+      "action": "correct",
+      "original": "MIche BoureiKoubouJ",
+      "text": "Miche (BoureiKoubou)",
+      "shortName": "Miche"
+    },
+    "OP08-105_p3": {
+      "action": "correct",
+      "original": "a aaaaaaaa",
+      "text": "s!on"
+    },
+    "OP09-027_p1": {
+      "action": "keep",
+      "original": "Posuka Demizu",
+      "reversedName": "Demizu Posuka"
+    },
+    "OP09-034_p1": {
+      "action": "correct",
+      "original": "Wong Kok Wai",
+      "text": "akiko sugizono"
+    },
+    "OP11-106_p2": {
+      "action": "correct",
+      "original": "BEDBJEEBB",
+      "text": "hashimoto q"
+    },
+    "OP12-015_p1": {
+      "action": "correct",
+      "original": "i",
+      "text": "otton"
+    },
+    "OP12-106_p2": {
+      "action": "correct",
+      "original": "hm KoII",
+      "text": "sohei koji"
+    },
+    "OP14-014_p1": {
+      "action": "correct",
+      "original": "I8lMNRhr",
+      "text": "dai-xt."
+    },
+    "OP15-008_p1": {
+      "action": "keep",
+      "original": "DAI-XT.",
+      "text": null
+    },
+    "OP16-001_p2": {
+      "action": "correct",
+      "original": "Akanokumo",
+      "text": "akanegumo"
+    },
+    "P-057": {
+      "action": "correct",
+      "original": "WOTAKICHItNINI",
+      "text": "wotakichi"
+    },
+    "P-059": {
+      "action": "correct",
+      "original": "stote",
+      "text": "sto1e"
+    },
+    "P-152_p1": {
+      "action": "correct",
+      "original": "MiyoshiHNO t.td.",
+      "text": "miyoshi"
+    },
+    "P-154_p1": {
+      "action": "correct",
+      "original": "Miyoshh INO I-td.",
+      "text": "miyoshi"
+    },
+    "ST01-005_p3": {
+      "action": "correct",
+      "original": "Yoshihiko Umakoshi",
+      "text": "yoshiko umakoshi"
+    },
+    "ST04-003_p4": {
+      "action": "correct",
+      "original": "Studio Vigur Go Lto",
+      "text": "studio vigor co.ltd"
+    },
+    "ST04-005_p2": {
+      "action": "correct",
+      "original": "Studio VigotgCo Ltd",
+      "text": "studio vigor co.ltd"
+    },
+    "ST06-006_p2": {
+      "action": "correct",
+      "original": "Hashinmto Q",
+      "text": "hashimoto q"
+    },
+    "ST06-008_p1": {
+      "action": "correct",
+      "original": "Nico Tine",
+      "text": "nico-tine"
+    },
+    "ST16-001_p1": {
+      "action": "correct",
+      "original": "Samei tkusa",
+      "text": "samei ikusa"
+    },
+    "ST17-003_p3": {
+      "action": "correct",
+      "original": "SHINRA AGENCY Co.Ltd",
+      "text": "shinra ageny co.ltd."
+    }
+  },
+  "print": {
+    "189": {
+      "action": "current",
+      "original": "OP01-016_p2",
+      "stem": "OP01-016_p2"
+    },
+    "290": {
+      "action": "current",
+      "original": "OP01-096_p1",
+      "stem": "OP01-096_p1"
+    },
+    "447": {
+      "action": "current",
+      "original": "OP02-099_p1",
+      "stem": "OP02-099_p1"
+    },
+    "963": {
+      "action": "current",
+      "original": "OP01-021_p2",
+      "stem": "OP01-021_p2"
+    },
+    "1048": {
+      "action": "current",
+      "original": "ST01-006_p6",
+      "stem": "ST01-006_p6"
+    },
+    "1049": {
+      "action": "current",
+      "original": "ST01-007_p1",
+      "stem": "ST01-007_p1"
+    },
+    "2451": {
+      "action": "current",
+      "original": "OP03-114_p2",
+      "stem": "OP03-114_p2"
+    },
+    "2453": {
+      "action": "current",
+      "original": "OP04-064_p2",
+      "stem": "OP04-064_p2"
+    },
+    "2455": {
+      "action": "current",
+      "original": "OP05-091_p2",
+      "stem": "OP05-091_p2"
+    },
+    "2562": {
+      "action": "current",
+      "original": "OP03-044_p2",
+      "stem": "OP03-044_p2"
+    },
+    "3360": {
+      "action": "current",
+      "original": "OP07-015_p1",
+      "stem": "OP07-015_p1"
+    },
+    "4534": {
+      "action": "current",
+      "original": "OP07-053_p2",
+      "stem": "OP07-053_p2"
+    },
+    "4845": {
+      "action": "current",
+      "original": "OP02-114_p4",
+      "stem": "OP02-114_p4"
+    },
+    "4898": {
+      "action": "current",
+      "original": "OP04-100_p5",
+      "stem": "OP04-100_p5"
+    },
+    "5615": {
+      "action": "current",
+      "original": "OP06-047_p1",
+      "stem": "OP06-047_p1"
+    },
+    "5793": {
+      "action": "current",
+      "original": "OP09-034_p1",
+      "stem": "OP09-034_p1"
+    },
+    "6518": {
+      "action": "current",
+      "original": "OP10-045_p1",
+      "stem": "OP10-045_p1"
+    },
+    "6525": {
+      "action": "current",
+      "original": "OP10-099_p1",
+      "stem": "OP10-099_p1"
+    },
+    "6528": {
+      "action": "current",
+      "original": "EB01-056_p2",
+      "stem": "EB01-056_p2"
+    },
+    "6533": {
+      "action": "current",
+      "original": "OP10-001_p1",
+      "stem": "OP10-001_p1"
+    },
+    "6534": {
+      "action": "current",
+      "original": "OP10-002_p1",
+      "stem": "OP10-002_p1"
+    },
+    "6535": {
+      "action": "current",
+      "original": "OP10-003_p1",
+      "stem": "OP10-003_p1"
+    },
+    "6536": {
+      "action": "current",
+      "original": "OP10-022_p1",
+      "stem": "OP10-022_p1"
+    },
+    "6537": {
+      "action": "current",
+      "original": "OP10-042_p1",
+      "stem": "OP10-042_p1"
+    },
+    "6674": {
+      "action": "current",
+      "original": "OP05-093_p4",
+      "stem": "OP05-093_p4"
+    },
+    "6676": {
+      "action": "current",
+      "original": "OP08-105_p3",
+      "stem": "OP08-105_p3"
+    },
+    "7157": {
+      "action": "current",
+      "original": "EB02-044_p1",
+      "stem": "EB02-044_p1"
+    },
+    "7163": {
+      "action": "current",
+      "original": "EB02-036_p1",
+      "stem": "EB02-036_p1"
+    },
+    "7410": {
+      "action": "current",
+      "original": "EB02-019_p1",
+      "stem": "EB02-019_p1"
+    },
+    "8151": {
+      "action": "current",
+      "original": "OP05-037_p2",
+      "stem": "OP05-037_p2"
+    },
+    "8308": {
+      "action": "current",
+      "original": "OP12-015_p1",
+      "stem": "OP12-015_p1"
+    },
+    "8585": {
+      "action": "current",
+      "original": "ST03-004_p4",
+      "stem": "ST03-004_p4"
+    },
+    "8961": {
+      "action": "current",
+      "original": "OP10-011_p1",
+      "stem": "OP10-011_p1"
+    },
+    "8985": {
+      "action": "current",
+      "original": "ST16-004_p2",
+      "stem": "ST16-004_p2"
+    },
+    "8989": {
+      "action": "current",
+      "original": "OP05-091_p4",
+      "stem": "OP05-091_p4"
+    },
+    "9515": {
+      "action": "current",
+      "original": "OP13-083_p1",
+      "stem": "OP13-083_p1"
+    },
+    "9528": {
+      "action": "current",
+      "original": "OP13-089_p2",
+      "stem": "OP13-089_p2"
+    },
+    "9735": {
+      "action": "current",
+      "original": "OP12-028_p2",
+      "stem": "OP12-028_p2"
+    },
+    "10017": {
+      "action": "current",
+      "original": "P-105",
+      "stem": "P-105"
+    },
+    "10630": {
+      "action": "current",
+      "original": "OP14-060_p1",
+      "stem": "OP14-060_p1"
+    },
+    "10647": {
+      "action": "current",
+      "original": "OP14-084_p1",
+      "stem": "OP14-084_p1"
+    },
+    "11743": {
+      "action": "current",
+      "original": "OP11-106_p2",
+      "stem": "OP11-106_p2"
+    },
+    "12274": {
+      "action": "current",
+      "original": "OP14-087_p2",
+      "stem": "OP14-087_p2"
+    },
+    "12545": {
+      "action": "current",
+      "original": "OP14-014_p1",
+      "stem": "OP14-014_p1"
+    }
+  }
+}
