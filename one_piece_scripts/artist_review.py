@@ -3,6 +3,7 @@
 import base64
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 
 import cv2
@@ -69,11 +70,63 @@ def queue(rows, credits, images):
                     'stem': stem,
                     'id': listing,
                     'image': images[listing],
-                    'top': row['top'],
+                    'top': row['suggestion'],
                     'label': label,
                 }
             )
     return {'credit': list(names.values()), 'print': prints}
+
+
+def packaging_key(product):
+    """Remove only a standalone unopened tag, retaining all other edition metadata."""
+    name = key(product['name'])
+    name = re.sub(r'(?<=[(/])未開封/', '', name)
+    name = name.replace('/未開封)', ')').replace('(未開封)', '')
+    return product['code'], product['model'], product['rarity'], name
+
+
+def suggestions(rows, credits, products, decisions, reviews=None):
+    """Share a review only when packaging is the sole difference and the PNG agrees."""
+    by_id = {p['id']: p for p in products}
+    opened = defaultdict(list)
+    for product in products:
+        if product['group'] in ('base', 'asia'):
+            opened[packaging_key(product)].append(product)
+    mapped = {p['match'] for p in products if p['match']}
+    pending = []
+    for row in rows:
+        stem = row['suggestion']
+        review = (reviews or {}).get(row['id'])
+        if review and review['proposed'] == row.get('artistPick'):
+            stem = review['proposed']
+        else:
+            review = None
+        if row['existing'] or not stem or row['id'] in decisions:
+            continue
+        product = by_id[row['id']]
+        pending.append({
+            'id': row['id'], 'stem': stem, 'name': product['name'], 'image': product['image'],
+            'label': row['artist'], 'ocr': credits[stem]['text'], 'reason': row['reason'],
+            'group': product['group'],
+            'review': review, 'withheld': row.get('withheld'),
+            'alreadyLinked': stem in mapped,
+        })
+    candidates = {item['id']: item for item in pending if not item['withheld']}
+    for item in pending:
+        if item['review'] or item['group'] not in ('sealed', 'sealedAsia'):
+            continue
+        matches = opened[packaging_key(by_id[item['id']])]
+        if len(matches) != 1:
+            continue
+        other = matches[0]
+        if other['group'] != ('asia' if item['group'] == 'sealedAsia' else 'base'):
+            continue
+        other_id = other['id']
+        if decisions.get(other_id, other['match']) == item['stem']:
+            item['linkedTo'] = other_id
+        elif other_id in candidates and candidates[other_id]['stem'] == item['stem']:
+            item['pairedWith'] = other_id
+    return pending
 
 
 if __name__ == '__main__':
@@ -81,7 +134,9 @@ if __name__ == '__main__':
     credits = json.loads((ROOT / 'temp_artist_letters_v10.json').read_text())
     products = json.loads((PUBLIC / 'price_review.json').read_text(encoding='utf8'))['products']
     data = queue(rows, credits, {p['id']: p['image'] for p in products})
+    decisions = json.loads(Path(__file__).with_name('manual_links.json').read_text(encoding='utf8'))
     reviews = json.loads(Path(__file__).with_name('artist_review_decisions.json').read_text(encoding='utf8'))
+    data['suggestion'] = suggestions(rows, credits, products, decisions['links'], reviews['suggestion'])
     for item in data['credit']:
         item.update(preview(item['stem'], credits[item['stem']]))
         review = reviews['credit'].get(item['stem'])

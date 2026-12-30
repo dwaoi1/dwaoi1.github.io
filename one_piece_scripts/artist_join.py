@@ -85,7 +85,10 @@ def match_names(rows, credits, verify_pixels=False):
 
 def compare(products, credits):
     for product in products:
-        tokens = re.findall(r'illust\s*:\s*([^)/]+)', key(product['name']))
+        name = key(product['name'])
+        if re.search(r'ドン!*カード', name):
+            continue
+        tokens = re.findall(r'illust\s*:?\s*([^)/]+)', name)
         if len(tokens) != 1 or not tokens[0].strip():
             continue
         artist = tokens[0].strip()

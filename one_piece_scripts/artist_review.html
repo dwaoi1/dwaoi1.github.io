@@ -24,6 +24,7 @@ button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{bac
 figure img{width:100%;aspect-ratio:600/838;object-fit:contain;background:#edf2f5;border-radius:8px;display:block}
 summary{cursor:pointer;font-weight:600}form{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}form input{flex:1;min-width:0;width:100%}
 footer{margin-top:18px}.notice{color:#126043}#warning{color:#913e15}#status{min-height:30px;margin:8px 0}
+#sealed{background:#fff2d4;padding:10px;margin:12px 0;border-radius:6px;font-weight:600}
 #saved{background:#def3e9;padding:10px;margin:12px 0;border-radius:6px}
 [hidden]{display:none!important}
 @media(max-width:600px){body{padding:12px}main{padding:14px}nav label{margin:0}.art{grid-template-columns:repeat(3,1fr);gap:4px}.art figcaption{font-size:12px;overflow-wrap:anywhere}}
@@ -31,10 +32,12 @@ footer{margin-top:18px}.notice{color:#126043}#warning{color:#913e15}#status{min-
 <header><h1>Artist review</h1><button id="export">Export decisions (.json)</button></header>
 <p class="hint">Saved in this browser only. Export downloads your decisions. Nothing changes the original OCR, card images or live price mappings.</p>
 <nav aria-label="Review queue">
+  <button id="suggestion"></button>
   <button id="credit"></button><button id="print"></button>
   <label><input id="reviewed" type="checkbox"> Show saved decisions</label>
 </nav>
-<p class="hint">Credit and print checks are separate. Saving one leaves the other open.</p>
+<p class="hint">New suggestions require matching edition metadata, clear artwork and frame evidence, artist support and no competing link. Check the finish before approving.</p>
+<p class="hint" id="packaging"></p>
 <div id="warning" role="alert"></div>
 <div id="status" class="notice" role="status"></div>
 <main>
@@ -64,9 +67,15 @@ footer{margin-top:18px}.notice{color:#126043}#warning{color:#913e15}#status{min-
     </details>
   </section>
   <section id="printCheck" hidden>
+    <p id="sealed" hidden></p>
+    <p id="evidence"></p>
     <div class="grid art" id="art"></div>
-    <p>Which official card matches the CardRush artwork and finish?</p>
-    <div class="grid actions">
+    <div class="grid actions" id="suggestActions">
+      <button id="approve">Approve link<small>Export this listing and PNG as a proposed price link.</small></button>
+      <button id="reject">Wrong print<small>Reject this suggestion. Leave the listing unmapped.</small></button>
+      <button id="unsure">Can’t verify<small>Save for follow-up without approving a link.</small></button>
+    </div>
+    <div class="grid actions" id="printActions">
       <button id="current">Keep current print<small>Confirm the existing link for this listing.</small></button>
       <button id="replace">Choose alternative<small>Record the suggested replacement for this listing only.</small></button>
       <button id="flag">Neither / unsure<small>Flag for follow-up. No replacement will be proposed.</small></button>
@@ -82,7 +91,7 @@ const $ = id => document.getElementById(id);
 const path = stem => `one_piece_app/public/images/cards/${stem}.png`;
 const normalize = s => s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 const storage = 'artist-review-v10-separate';
-let decisions = {credit:{},print:{}}, mode='credit', index=0, item;
+let decisions = {credit:{},print:{}}, mode='suggestion', index=0, item;
 function warn(){ $('warning').textContent='Browser storage unavailable. Export before closing this tab.' }
 try {
   const saved=localStorage.getItem(storage);
@@ -95,12 +104,32 @@ try {
     if(Object.keys(old).length) $('warning').textContent='Previous credit choices were kept. Old flags and print checks need separate confirmation.';
   }
 } catch { warn() }
+decisions.suggestion ??= {};
 const idOf = x => x.id ?? x.stem;
-for(const type of ['credit','print']){
+const activeSuggestions = new Map(queues.suggestion.map(x=>[x.id,x.stem]));
+for(const id of Object.keys(decisions.suggestion)){
+  if(activeSuggestions.get(id)!==decisions.suggestion[id].proposed) delete decisions.suggestion[id];
+}
+for(const type of ['credit','print','suggestion']){
   for(const entry of queues[type]){
     if(entry.review) decisions[type][idOf(entry)] ??= entry.review;
   }
 }
+const linked = queues.suggestion.filter(x=>x.linkedTo);
+const pairs = queues.suggestion.filter(x=>x.pairedWith);
+function sharePackagingDecisions(){
+  for(const x of [...linked,...pairs]){
+    const existing=decisions.suggestion[x.id];
+    if(existing && !existing.inheritedFrom) continue;
+    const source=x.linkedTo || x.pairedWith;
+    const decision=x.linkedTo ? {action:'approve',stem:x.stem,proposed:x.stem} : decisions.suggestion[source];
+    if(decision) decisions.suggestion[x.id]={...decision,inheritedFrom:source};
+    else delete decisions.suggestion[x.id];
+  }
+}
+sharePackagingDecisions();
+queues.suggestion=queues.suggestion.filter(x=>!x.linkedTo && !x.pairedWith);
+$('packaging').textContent=`${queues.suggestion.filter(x=>x.withheld).length} saved decisions are retained for history only because the current checks withheld the match. Opened and unopened prices stay separate.`;
 function list(type, saved=false){
   return queues[type].filter(x => Boolean(decisions[type][idOf(x)])===saved);
 }
@@ -115,11 +144,12 @@ function describe(d){
   if(d.reversedName) return `Kept OCR: ${d.original}. CardRush reverses the name: ${d.reversedName}.`;
   if(d.shortName) return `Printed credit: ${d.text}. CardRush short name: ${d.shortName}.`;
   return {keep:`Kept OCR: ${d.original}`,correct:`Saved printed name: ${d.text}`,
+    approve:`Approved link to ${d.stem}.`, reject:`Rejected ${d.proposed}.`, unsure:'Saved for follow-up.',
     unreadable:'Marked unreadable. No name saved.',current:`Confirmed current print: ${d.stem}`,
     replace:`Proposed replacement: ${d.stem}`,flag:'Flagged print for follow-up.'}[d.action];
 }
 function render(){
-  for(const [type,title] of [['credit','Credits'],['print','Prints']]){
+  for(const [type,title] of [['suggestion','Suggestions'],['credit','Credits'],['print','Prints']]){
     $(type).textContent=`${title} · ${list(type).length} pending`;
     $(type).setAttribute('aria-pressed',mode===type);
   }
@@ -127,7 +157,7 @@ function render(){
   index=items.length ? (index+items.length)%items.length : 0;
   item=items[index];
   $('nameCheck').hidden=!item || mode!=='credit';
-  $('printCheck').hidden=!item || mode!=='print';
+  $('printCheck').hidden=!item || mode==='credit';
   for(const el of [$('card'),$('back'),$('next'),$('position'),$('effect')]) el.hidden=!item;
   $('saved').hidden=!item || !reviewed;
   if(!item){
@@ -161,19 +191,40 @@ function render(){
     $('edit').open=false; $('custom').value=d?.text || ''; $('custom').oninput();
   } else {
     $('title').textContent=`Check CardRush #${item.id}`;
-    $('why').textContent=`Listed artist: ${item.label}. Several prints can have the same artist. Compare the images.`;
+    const proposed=mode==='suggestion';
+    $('sealed').hidden=!['sealed','sealedAsia'].includes(item.group);
+    $('sealed').textContent=(item.group==='sealedAsia'?'Unopened · Asia (未開封)':'Unopened (未開封)')+
+      ' — If linked, this price stays separate from the regular card price.';
+    $('suggestActions').hidden=!proposed;
+    $('printActions').hidden=proposed;
+    $('evidence').hidden=!proposed;
     $('art').replaceChildren();
-    picture('CardRush listing',item.image);picture('Current · '+item.stem,path(item.stem));
+    if(item.image) picture('CardRush listing',item.image);
+    if(proposed){
+      $('why').textContent=`${item.name} · CardRush: ${item.label} · PNG OCR: ${item.ocr || '(blank)'}`;
+      const shared=pairs.filter(x=>x.pairedWith===item.id && (!decisions.suggestion[x.id] || decisions.suggestion[x.id].inheritedFrom));
+      $('sealed').hidden=!shared.length && !['sealed','sealedAsia'].includes(item.group);
+      if(shared.length) $('sealed').textContent=`This decision also covers unopened ${shared.map(x=>'#'+x.id).join(', ')}. Only the 未開封 tag differs. Prices stay separate.`;
+      $('evidence').textContent=(item.withheld?`Historical decision · Withheld: ${item.withheld}. `:'')+
+        `Unmapped: ${item.reason}. `+
+        (item.alreadyLinked?'Another listing already uses this PNG. ':'')+
+        (item.image?'':'No CardRush image available. Leave for follow-up unless independently verified.');
+    } else {
+      $('why').textContent=`Listed artist: ${item.label}. Several prints can have the same artist. Compare the images.`;
+    }
+    picture((proposed?'Suggested · ':'Current · ')+item.stem,path(item.stem));
     if(item.top) picture('Alternative · '+item.top,path(item.top));
     $('replace').hidden=!item.top;
   }
 }
 function store(){
+  sharePackagingDecisions();
   try{localStorage.setItem(storage,JSON.stringify(decisions))}catch{warn()}
 }
 function save(action,text=null){
   const type=mode, id=idOf(item), before=decisions[type][id];
   const decision=type==='credit'?{action,original:item.text,text}:
+    type==='suggestion'?{action,proposed:item.stem,stem:action==='approve'?item.stem:null}:
     {action,original:item.stem,stem:action==='flag'?null:action==='replace'?item.top:item.stem};
   if(action==='keep' && item.review?.reversedName) decision.reversedName=item.review.reversedName;
   if(text && item.review?.shortName && normalize(text)===normalize(item.review.text)) decision.shortName=item.review.shortName;
@@ -208,8 +259,8 @@ $('keep').onclick=()=>save('keep');
 $('use').onclick=()=>save('correct',item.labels[0]);
 $('unknown').onclick=()=>save('unreadable');
 $('correction').onsubmit=e=>{e.preventDefault();const value=$('custom').value.trim();if(value)save('correct',value)};
-for(const action of ['current','replace','flag']) $(action).onclick=()=>save(action);
-for(const type of ['credit','print']) $(type).onclick=()=>{mode=type;index=0;$('reviewed').checked=false;render()};
+for(const action of ['current','replace','flag','approve','reject','unsure']) $(action).onclick=()=>save(action);
+for(const type of ['credit','print','suggestion']) $(type).onclick=()=>{mode=type;index=0;$('reviewed').checked=false;render()};
 $('reviewed').onchange=()=>{index=0;render()};
 $('back').onclick=()=>{index--;render()};
 $('next').onclick=()=>{index++;render()};

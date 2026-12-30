@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from difflib import SequenceMatcher
@@ -11,6 +12,8 @@ import cv2
 from artist_join import compare, key
 from artist_letters import FONT, PUBLIC, glyphs
 from artist_line import lattice, line_score
+from build_price_data import MIN_GAP, load_decisions, load_scores, same_name, score
+from cardrush_names import HERE, Listing, load_catalog
 
 
 def rank(row, credits):
@@ -28,7 +31,7 @@ def rank(row, credits):
     row['margin'] = round(gap, 6) if gap is not None else None
     row['top'] = order[0] if order and gap != 0 else None
     # A rank is diagnostic. Reject cases with two plausible same-artist prints.
-    row['suggestion'] = None
+    row['artistPick'] = None
     if (
         row['top']
         and scores[order[0]] >= 0.9
@@ -36,7 +39,77 @@ def rank(row, credits):
         and plausible == {order[0]}
         and row['scores'][order[0]] >= 0.88
     ):
-        row['suggestion'] = order[0]
+        row['artistPick'] = order[0]
+
+
+def print_check(product, family, measurements, artist_pick):
+    """Require independent edition and artwork evidence before accepting OCR support."""
+    listing = Listing(product['model'], product['name'], product['rarity'])
+    code = listing.code
+    if not code or code != product['code'] or not family:
+        return None, 'No exact card number'
+    name = key(listing.name)
+    # The catalog cannot establish extra finishes, event logos or error versions.
+    tags = {tag.strip() for group in re.findall(r'\(([^()]*)\)', name) for tag in group.split('/')}
+    rarity = key(listing.rarity)
+    for tag in tags:
+        if tag == 'sp' and rarity not in ('sp',) and not rarity.endswith('/sp'):
+            return None, 'Unverified treatment'
+        if not tag.startswith('illust') and tag not in ('未開封', 'asia', 'パラレル', 'sp'):
+            return None, 'Unverified treatment'
+    parallel = bool(tags & {'パラレル', 'sp'}) or rarity.endswith(('/p', '/sp'))
+    eligible = []
+    for c in product['candidates']:
+        stem = c['stem']
+        if stem.split('_')[0] != code or stem not in family or (parallel and stem == code):
+            continue
+        card = family[stem]
+        if listing.release and listing.release != card['release']:
+            continue
+        if rarity.partition('/')[0] != key(card['rarity']).removesuffix('カード'):
+            continue
+        if same_name(listing.name, card['name']):
+            eligible.append(stem)
+    if not eligible:
+        return None, 'No compatible edition'
+    if not product['image'] or not measurements:
+        return None, 'Missing artwork comparison'
+    # Even an incompatible visual leader is evidence against a forced match.
+    order = sorted(measurements, key=lambda s: -score(measurements[s]))
+    best = order[0]
+    m = measurements[best]
+    if best not in eligible:
+        return None, 'Artwork conflicts with edition'
+    if len(order) > 1 and round(score(m) - score(measurements[order[1]]), 1) < MIN_GAP:
+        return None, 'Ambiguous artwork'
+    # Review thresholds are intentionally less strict than automatic pricing.
+    if (score(m) < 45 or m['art'] < 35 or m['detail'] < 20 or m['patches'] < 50
+            or m['frame'] < 25 or m['lower'] < 25 or m['colorError'] > 30):
+        return None, 'Insufficient artwork or frame agreement'
+    if artist_pick != best:
+        return None, 'Artist does not uniquely support artwork'
+    return best, None
+
+
+def select_prints(rows, products, catalog, measurements, decisions):
+    claims = defaultdict(set)
+    for pid, p in products.items():
+        stem = decisions.get(pid, p['match'])
+        if stem:
+            claims[stem, p['group']].add(pid)
+    for row in rows:
+        pid = row['id']
+        p = products[pid]
+        stem, reason = print_check(p, catalog.get(p['code']), measurements.get((p['code'], pid)), row['artistPick'])
+        if pid in decisions:
+            stem, reason = None, 'Manual decision'
+        row['suggestion'], row['withheld'] = stem, reason
+        if stem and not row['existing']:
+            claims[stem, p['group']].add(pid)
+    for row in rows:
+        pid, stem = row['id'], row['suggestion']
+        if stem and claims[stem, products[pid]['group']] - {pid}:
+            row['suggestion'], row['withheld'] = None, 'Competing listing for print and edition'
 
 
 def verify(job):
@@ -79,6 +152,8 @@ if __name__ == '__main__':
             if c['stem'].split('_')[0] == p['code']
         }
         rank(r, credits)
+    catalog = load_catalog()
+    select_prints(rows, by_id, catalog, load_scores(catalog), load_decisions(HERE / 'manual_links.json'))
     Path(f'temp_artist_verify_v{version}.json').write_text(json.dumps(rows, indent=2), encoding='utf8')
     mapped = [r for r in rows if r['existing']]
     identified = {stem: (result or {}).get('artist') for stem, result in names.items()}

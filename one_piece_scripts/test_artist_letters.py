@@ -9,18 +9,40 @@ import numpy as np
 from artist_join import compare, identify, match_names, supported
 from artist_letters import FONT, SECOND_FACE, glyphs, read_card, read_credit
 from artist_line import clean, fine_strokes, joint_slots
-from artist_review import queue
-from artist_verify import rank
+from artist_review import queue, suggestions
+from artist_verify import print_check, rank, select_prints
 from PIL import Image, ImageDraw, ImageFont
 
 
 class ArtistTests(unittest.TestCase):
+    def test_unopened_pair_requires_same_metadata_and_print(self):
+        opened = {'id': '1', 'name': 'Card(Asia/illust:A)', 'code': 'C', 'model': 'C',
+                  'rarity': 'P', 'group': 'asia', 'match': None, 'image': ''}
+        sealed = dict(opened, id='2', name='Card(Asia/未開封/illust:A)', group='sealedAsia')
+        rows = [{'id': p['id'], 'suggestion': 'C', 'existing': None, 'artist': 'a', 'reason': ''}
+                for p in (opened, sealed)]
+        credits = {'C': {'text': 'A'}, 'C_p1': {'text': 'A'}}
+
+        def check():
+            return suggestions(rows, credits, [opened, sealed], {})[-1]
+
+        self.assertEqual(check()['pairedWith'], '1')
+        rows[0]['suggestion'] = 'C_p1'
+        self.assertNotIn('pairedWith', check())
+        opened['match'] = rows[0]['existing'] = 'C'
+        self.assertEqual(check()['linkedTo'], '1')
+        sealed['name'] = 'Card(Asia/未開封/foil/illust:A)'
+        self.assertNotIn('linkedTo', check())
+
     def test_review_ignores_case_and_keeps_print_checks_separate(self):
         rows = [{'id': '1', 'existing': 'card', 'top': 'card', 'artist': 'aster rue', 'hits': []}]
         credits = {'card': {'text': 'ASTER Rue', 'fit': 4}}
         images = {'1': 'listing.webp'}
         self.assertEqual(queue(rows, credits, images), {'credit': [], 'print': []})
         rows[0]['top'] = 'other'
+        rows[0]['suggestion'] = None
+        self.assertIsNone(queue(rows, credits, images)['print'][0]['top'])
+        rows[0]['suggestion'] = 'other'
         checks = queue(rows, credits, images)
         self.assertEqual(checks['credit'], [])
         self.assertEqual(checks['print'][0]['top'], 'other')
@@ -79,9 +101,35 @@ class ArtistTests(unittest.TestCase):
         for other in ('Aster Rue', 'Aster Ru', 'aaauaaaau'):
             rank(row, {'a': {'text': 'Aster Rue'}, 'b': {'text': other}})
             self.assertEqual(row['top'], 'a')
-            self.assertIsNone(row['suggestion'])
+            self.assertIsNone(row['artistPick'])
         rank(row, {'a': {'text': 'Aster Rue'}, 'b': {'text': 'Quartz'}})
-        self.assertEqual(row['suggestion'], 'a')
+        self.assertEqual(row['artistPick'], 'a')
+
+    def test_edition_artwork_and_claims_before_suggestion(self):
+        code, stem = 'OP01-001', 'OP01-001_p1'
+        product = {'model': code, 'code': code, 'rarity': 'R', 'name': 'Card(illust:A)', 'image': '1.webp',
+                       'candidates': [{'stem': stem}], 'group': 'base', 'match': None}
+        family = {stem: {'name': 'Card', 'rarity': 'R', 'release': 'OP01'}}
+        good = {'art': 80, 'detail': 75, 'patches': 90, 'frame': 80, 'lower': 75, 'colorError': 5}
+        self.assertEqual(print_check(product, family, {stem: good}, stem), (stem, None))
+        for changes in ({'name': 'Card(foil/illust:A)'}, {'name': 'Card(CS26-27/illust:A)'},
+                        {'rarity': 'SP'}, {'model': code+'[EB04]'}, {'image': ''}, {'code': 'OP01-002'}):
+            self.assertIsNone(print_check(product | changes, family, {stem: good}, stem)[0])
+        for metrics in ({stem: dict(good, frame=5)}, {stem: good, code: good}, {}):
+            self.assertIsNone(print_check(product, family, metrics, stem)[0])
+        self.assertIsNone(print_check(product, family, {stem: good}, code)[0])
+        rows = [{'id': '1', 'artistPick': stem, 'existing': None}]
+        products = {'1': product, '2': dict(product, match=stem)}
+        scores = {(code, i): {stem: good} for i in products}
+        select_prints(rows, products, {code: family}, scores, {})
+        self.assertIsNone(rows[0]['suggestion'])
+        products['2']['group'] = 'sealed'
+        select_prints(rows, products, {code: family}, scores, {})
+        self.assertEqual(rows[0]['suggestion'], stem)
+        products['2'] = product
+        rows.append({'id': '2', 'artistPick': stem, 'existing': None})
+        select_prints(rows, products, {code: family}, scores, {})
+        self.assertTrue(all(r['suggestion'] is None for r in rows))
 
     def test_clean_and_stem(self):
         self.assertEqual(clean('Layout Aster Rue'), 'Aster Rue')
@@ -150,3 +198,7 @@ class ArtistTests(unittest.TestCase):
             'candidates': [{'stem': s} for s in credits],
         }
         self.assertEqual(next(compare([product], credits))['hits'], ['EB01-023', 'EB01-023_p2'])
+        product['name'] = 'カード(illustAster Rue)'
+        self.assertEqual(next(compare([product], credits))['artist'], 'aster rue')
+        product['name'] = 'ドン！！カード(illust:Aster Rue)'
+        self.assertEqual(list(compare([product], credits)), [])

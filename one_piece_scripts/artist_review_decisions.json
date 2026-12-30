@@ -433,5 +433,432 @@
       "original": "OP14-014_p1",
       "stem": "OP14-014_p1"
     }
+  },
+  "suggestion": {
+    "885": {
+      "action": "approve",
+      "proposed": "OP05-088_p1",
+      "stem": "OP05-088_p1"
+    },
+    "925": {
+      "action": "approve",
+      "proposed": "OP05-119",
+      "stem": "OP05-119"
+    },
+    "1071": {
+      "action": "approve",
+      "proposed": "ST04-011_p1",
+      "stem": "ST04-011_p1"
+    },
+    "1072": {
+      "action": "approve",
+      "proposed": "ST06-006_p1",
+      "stem": "ST06-006_p1"
+    },
+    "1187": {
+      "action": "approve",
+      "proposed": "OP03-001_p2",
+      "stem": "OP03-001_p2"
+    },
+    "1189": {
+      "action": "unsure",
+      "proposed": "ST03-008_p3",
+      "stem": null
+    },
+    "1190": {
+      "action": "approve",
+      "proposed": "P-003_p3",
+      "stem": "P-003_p3"
+    },
+    "2452": {
+      "action": "approve",
+      "proposed": "OP04-024_p2",
+      "stem": "OP04-024_p2"
+    },
+    "2565": {
+      "action": "approve",
+      "proposed": "OP03-088_p1",
+      "stem": "OP03-088_p1"
+    },
+    "3034": {
+      "action": "approve",
+      "proposed": "EB01-061_p1",
+      "stem": "EB01-061_p1"
+    },
+    "3043": {
+      "action": "approve",
+      "proposed": "EB01-031_p1",
+      "stem": "EB01-031_p1"
+    },
+    "3047": {
+      "action": "approve",
+      "proposed": "EB01-049_p1",
+      "stem": "EB01-049_p1"
+    },
+    "3048": {
+      "action": "approve",
+      "proposed": "EB01-056_p1",
+      "stem": "EB01-056_p1"
+    },
+    "3333": {
+      "action": "approve",
+      "proposed": "OP07-109",
+      "stem": "OP07-109"
+    },
+    "3371": {
+      "action": "approve",
+      "proposed": "OP07-022_p1",
+      "stem": "OP07-022_p1"
+    },
+    "3502": {
+      "action": "reject",
+      "proposed": "OP01-033_p1",
+      "stem": null
+    },
+    "3504": {
+      "action": "reject",
+      "proposed": "ST04-008_p1",
+      "stem": null
+    },
+    "3505": {
+      "action": "reject",
+      "proposed": "ST06-006_p1",
+      "stem": null
+    },
+    "3506": {
+      "action": "reject",
+      "proposed": "OP03-102_p1",
+      "stem": null
+    },
+    "3507": {
+      "action": "reject",
+      "proposed": "ST01-011_p2",
+      "stem": null
+    },
+    "3508": {
+      "action": "reject",
+      "proposed": "OP01-035_p1",
+      "stem": null
+    },
+    "3509": {
+      "action": "reject",
+      "proposed": "ST03-007_p1",
+      "stem": null
+    },
+    "3510": {
+      "action": "reject",
+      "proposed": "ST04-011_p1",
+      "stem": null
+    },
+    "3511": {
+      "action": "reject",
+      "proposed": "OP03-088_p1",
+      "stem": null
+    },
+    "3512": {
+      "action": "reject",
+      "proposed": "OP03-116_p1",
+      "stem": null
+    },
+    "4174": {
+      "action": "approve",
+      "proposed": "OP02-008_p1",
+      "stem": "OP02-008_p1"
+    },
+    "4175": {
+      "action": "approve",
+      "proposed": "OP03-013_p2",
+      "stem": "OP03-013_p2"
+    },
+    "4189": {
+      "action": "approve",
+      "proposed": "OP04-095_p1",
+      "stem": "OP04-095_p1"
+    },
+    "4190": {
+      "action": "approve",
+      "proposed": "OP05-114_p1",
+      "stem": "OP05-114_p1"
+    },
+    "4416": {
+      "action": "approve",
+      "proposed": "OP08-002_p1",
+      "stem": "OP08-002_p1"
+    },
+    "4438": {
+      "action": "approve",
+      "proposed": "OP08-052_p1",
+      "stem": "OP08-052_p1"
+    },
+    "4680": {
+      "action": "reject",
+      "proposed": "OP05-119",
+      "stem": null
+    },
+    "4840": {
+      "action": "approve",
+      "proposed": "OP02-089_p3",
+      "stem": "OP02-089_p3"
+    },
+    "4872": {
+      "action": "approve",
+      "proposed": "OP03-110_p4",
+      "stem": "OP03-110_p4"
+    },
+    "4882": {
+      "action": "approve",
+      "proposed": "OP04-031_p2",
+      "stem": "OP04-031_p2"
+    },
+    "4917": {
+      "action": "approve",
+      "proposed": "OP05-074_p4",
+      "stem": "OP05-074_p4"
+    },
+    "6088": {
+      "action": "approve",
+      "proposed": "OP04-032_p3",
+      "stem": "OP04-032_p3"
+    },
+    "6531": {
+      "action": "approve",
+      "proposed": "OP10-090_p1",
+      "stem": "OP10-090_p1"
+    },
+    "6668": {
+      "action": "reject",
+      "proposed": "ST17-004_p1",
+      "stem": null
+    },
+    "6979": {
+      "action": "approve",
+      "proposed": "EB01-046_p2",
+      "stem": "EB01-046_p2"
+    },
+    "6986": {
+      "action": "reject",
+      "proposed": "EB01-046_p2",
+      "stem": null
+    },
+    "7012": {
+      "action": "unsure",
+      "proposed": "P-066_p1",
+      "stem": null
+    },
+    "7149": {
+      "action": "approve",
+      "proposed": "EB02-010_p1",
+      "stem": "EB02-010_p1"
+    },
+    "7161": {
+      "action": "approve",
+      "proposed": "EB02-054_p1",
+      "stem": "EB02-054_p1"
+    },
+    "7162": {
+      "action": "approve",
+      "proposed": "EB02-048_p1",
+      "stem": "EB02-048_p1"
+    },
+    "7165": {
+      "action": "approve",
+      "proposed": "EB02-022_p1",
+      "stem": "EB02-022_p1"
+    },
+    "7412": {
+      "action": "approve",
+      "proposed": "OP08-062_p1",
+      "stem": "OP08-062_p1"
+    },
+    "7556": {
+      "action": "approve",
+      "proposed": "OP11-051_p1",
+      "stem": "OP11-051_p1"
+    },
+    "8012": {
+      "action": "approve",
+      "proposed": "OP09-076_p2",
+      "stem": "OP09-076_p2"
+    },
+    "8327": {
+      "action": "approve",
+      "proposed": "OP09-013_p1",
+      "stem": "OP09-013_p1"
+    },
+    "8552": {
+      "action": "approve",
+      "proposed": "P-100",
+      "stem": "P-100"
+    },
+    "8952": {
+      "action": "approve",
+      "proposed": "OP05-097_p1",
+      "stem": "OP05-097_p1"
+    },
+    "8966": {
+      "action": "approve",
+      "proposed": "PRB02-001_p1",
+      "stem": "PRB02-001_p1"
+    },
+    "8988": {
+      "action": "approve",
+      "proposed": "EB02-061_p3",
+      "stem": "EB02-061_p3"
+    },
+    "8990": {
+      "action": "approve",
+      "proposed": "OP06-007_p2",
+      "stem": "OP06-007_p2"
+    },
+    "8991": {
+      "action": "approve",
+      "proposed": "OP06-047_p3",
+      "stem": "OP06-047_p3"
+    },
+    "8992": {
+      "action": "approve",
+      "proposed": "OP08-023_p2",
+      "stem": "OP08-023_p2"
+    },
+    "8997": {
+      "action": "approve",
+      "proposed": "OP10-119_p3",
+      "stem": "OP10-119_p3"
+    },
+    "9504": {
+      "action": "approve",
+      "proposed": "OP13-023_p1",
+      "stem": "OP13-023_p1"
+    },
+    "9862": {
+      "action": "unsure",
+      "proposed": "P-112",
+      "stem": null
+    },
+    "9863": {
+      "action": "approve",
+      "proposed": "P-112",
+      "stem": "P-112"
+    },
+    "9868": {
+      "action": "unsure",
+      "proposed": "P-111_p1",
+      "stem": null
+    },
+    "9869": {
+      "action": "approve",
+      "proposed": "P-111_p1",
+      "stem": "P-111_p1"
+    },
+    "9872": {
+      "action": "unsure",
+      "proposed": "P-113_p1",
+      "stem": null
+    },
+    "9873": {
+      "action": "approve",
+      "proposed": "P-113_p1",
+      "stem": "P-113_p1"
+    },
+    "10814": {
+      "action": "reject",
+      "proposed": "OP11-041_p1",
+      "stem": null
+    },
+    "11088": {
+      "action": "unsure",
+      "proposed": "OP13-108_p2",
+      "stem": null
+    },
+    "11089": {
+      "action": "unsure",
+      "proposed": "OP13-108_p2",
+      "stem": null
+    },
+    "11970": {
+      "action": "approve",
+      "proposed": "OP13-001_p1",
+      "stem": "OP13-001_p1"
+    },
+    "12225": {
+      "action": "approve",
+      "proposed": "OP15-118_p1",
+      "stem": "OP15-118_p1"
+    },
+    "12246": {
+      "action": "approve",
+      "proposed": "OP15-086_p1",
+      "stem": "OP15-086_p1"
+    },
+    "12534": {
+      "action": "reject",
+      "proposed": "OP14-112_p2",
+      "stem": null
+    },
+    "12535": {
+      "action": "reject",
+      "proposed": "OP14-112_p2",
+      "stem": null
+    },
+    "12536": {
+      "action": "reject",
+      "proposed": "OP14-120",
+      "stem": null
+    },
+    "12537": {
+      "action": "reject",
+      "proposed": "OP14-120",
+      "stem": null
+    },
+    "12543": {
+      "action": "approve",
+      "proposed": "OP13-072_p1",
+      "stem": "OP13-072_p1"
+    },
+    "13186": {
+      "action": "approve",
+      "proposed": "EB04-058_p2",
+      "stem": "EB04-058_p2"
+    },
+    "13665": {
+      "action": "approve",
+      "proposed": "OP05-119",
+      "stem": "OP05-119"
+    },
+    "14335": {
+      "action": "reject",
+      "proposed": "OP14-119",
+      "stem": null
+    },
+    "15312": {
+      "action": "approve",
+      "proposed": "OP17-054_p2",
+      "stem": "OP17-054_p2"
+    },
+    "15451": {
+      "action": "approve",
+      "proposed": "OP14-118_p2",
+      "stem": "OP14-118_p2"
+    },
+    "15766": {
+      "action": "reject",
+      "proposed": "OP17-081",
+      "stem": null
+    },
+    "15774": {
+      "action": "reject",
+      "proposed": "OP14-041_p1",
+      "stem": null
+    },
+    "15775": {
+      "action": "reject",
+      "proposed": "OP15-039_p2",
+      "stem": null
+    },
+    "16212": {
+      "action": "reject",
+      "proposed": "OP13-012",
+      "stem": null
+    }
   }
 }
