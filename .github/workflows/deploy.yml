@@ -39,6 +39,12 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
         timeout-minutes: 5
+        with:
+          # Exclude legacy Cardrush photos. Some product IDs have changed images.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/one_piece_app/public/images/cards/*.webp
 
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v4
@@ -64,9 +70,8 @@ jobs:
           if [ -f one_piece_scripts/one_piece_cards.json ]; then
             cp one_piece_scripts/one_piece_cards.json one_piece_app/public/cards.json
           fi
-          if [ -f one_piece_scripts/card_price_overrides.json ]; then
-            cp one_piece_scripts/card_price_overrides.json one_piece_app/public/unmatched_prices.json
-          fi
+          # Apply reviewed links even when there has been no new price scrape.
+          python3 one_piece_scripts/build_price_data.py
           rm -rf "one_piece_app/public/cardrush_buying_prices"
           cd one_piece_app
           if [ "${{ github.event_name }}" = "pull_request" ]; then

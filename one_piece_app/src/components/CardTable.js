@@ -1,9 +1,11 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import './CardTable.css';
 import PriceModal from './PriceModal';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
-import { getProxiedImageUrl, getProxiedImageSrcset } from '../utils/imageUtils';
+import {
+  getCardFilename, getImageCode, getProxiedImageUrl, getProxiedImageSrcset, tryNextCardImage
+} from '../utils/imageUtils';
 
 const CardTable = ({ data }) => {
   const [selectedCharacter, setSelectedCharacter] = useState('');
@@ -30,22 +32,6 @@ const CardTable = ({ data }) => {
     const match = url.match(/\/([A-Z]{2,}\d{2,}-\d{3}|[A-Z]-\d{3})/);
     return match ? match[1] : '';
   };
-
-  const getCardFilename = (url) => {
-    if (!url || typeof url !== 'string') return '';
-    try {
-      const path = url.split('?')[0];
-      return path.substring(path.lastIndexOf('/') + 1);
-    } catch (e) {
-      return '';
-    }
-  };
-
-  const getImageCode = useCallback((url) => {
-    const filename = getCardFilename(url);
-    if (!filename) return '';
-    return filename.split('.')[0];
-  }, []);
 
   const getSeriesCode = (cardCode) => (cardCode ? cardCode.split('-')[0] : '');
 
@@ -130,7 +116,8 @@ const CardTable = ({ data }) => {
 
   useEffect(() => {
     let isMounted = true;
-    fetch(`${process.env.PUBLIC_URL}/cardrush_price_history.json`, { cache: 'default' })
+    // Keep legacy base-code histories out of the service worker's offline fallback.
+    fetch(`${process.env.PUBLIC_URL}/cardrush_price_history.json?prints=1`, { cache: 'default' })
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d && isMounted) setPriceHistory(d); })
       .catch(err => console.warn('Unable to load cardrush_price_history.json', err));
@@ -154,16 +141,12 @@ const CardTable = ({ data }) => {
         codeToNames.get(cardCode).add(normalizedName);
       }
 
-      const historyEntry = priceHistory[imageCode] || priceHistory[cardCode];
-      const confidence = historyEntry ? historyEntry.confidence : undefined;
-
       return {
         ...item,
         cardCode,
         cardId,
         imageCode,
         seriesCode,
-        confidence,
         seriesLabel: formatSeriesLabel(seriesCode),
         normalizedCharacter: normalizedName,
       };
@@ -207,7 +190,7 @@ const CardTable = ({ data }) => {
       ...item,
       canonicalCharacter: nameToCanonical.get(item.normalizedCharacter) || item.normalizedCharacter
     }));
-  }, [data, priceHistory, getImageCode]);
+  }, [data]);
 
   const wishlistSet = useMemo(() => new Set(wishlist), [wishlist]);
   const cardIdToCharacter = useMemo(() => {
@@ -269,7 +252,7 @@ const CardTable = ({ data }) => {
         ? characterLabel.toLowerCase().includes(normalizedQuery)
           || normalizedCharacterLabel.toLowerCase().includes(normalizedQuery)
           || canonicalLabel.toLowerCase().includes(normalizedQuery)
-          || item.cardCode.toLowerCase().includes(normalizedQuery)
+          || item.imageCode.toLowerCase().includes(normalizedQuery)
         : true;
       return charMatch && colorMatch && wishlistMatch && seriesMatch && searchMatch;
     });
@@ -488,7 +471,7 @@ const CardTable = ({ data }) => {
                           img.src = getProxiedImageUrl(item.Picture);
                         }}
                       onClick={() => setPriceModal(item)}
-                      aria-label={`View price history for ${item.cardCode || item.Character}`}
+                      aria-label={`View price history for ${item.imageCode || item.Character}`}
                       style={{
                         width: '100%',
                         display: 'block',
@@ -515,27 +498,7 @@ const CardTable = ({ data }) => {
                           borderRadius: '8px',
                           minHeight: '100px'
                         }}
-                        onError={(e) => {
-                          const currentSrc = e.target.src;
-                          if (currentSrc.includes('placehold')) return;
-
-                          const historyEntry = priceHistory[item.imageCode] || priceHistory[item.cardCode];
-                          const crFallback = historyEntry?.cardrushImage;
-                          const cleanUrl = item.Picture.split('?')[0];
-                          const encodedUrl = encodeURIComponent(cleanUrl);
-
-                          if (currentSrc.includes('wsrv.nl')) {
-                            e.target.src = `${process.env.PUBLIC_URL}/images/cards/${item.cardId}`;
-                          } else if (currentSrc.includes('/images/cards/')) {
-                            if (crFallback) {
-                              e.target.src = crFallback;
-                            } else {
-                              e.target.src = `https://images.weserv.nl/?url=${encodedUrl}&output=webp&default=https://placehold.co/150?text=No+Image`;
-                            }
-                          } else {
-                            e.target.src = 'https://placehold.co/150?text=No+Image';
-                          }
-                        }}
+                        onError={e => tryNextCardImage(e.currentTarget, item, priceHistory[item.imageCode]?.cardrushImage)}
                       />
                     </button>                  </div>
                 </div>
